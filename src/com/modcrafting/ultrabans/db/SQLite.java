@@ -38,7 +38,7 @@ public class SQLite extends Database {
 
 	public String SQLiteCreateBansTable = "CREATE TABLE IF NOT EXISTS banlist ("
 			+ "`uuid` TEXT,"
-			+"`alias` TEXT"
+			+"`alias` TEXT,"
 			+ "`reason` TEXT,"
 			+ "`admin` TEXT,"
 			+ "`time` INTEGER,"
@@ -93,8 +93,8 @@ public class SQLite extends Database {
 		try {
 			Statement s = connection.createStatement();
 			s.executeUpdate(SQLiteCreateBansTable);
-			s.executeUpdate(SQLCreateIPTable);
-			s.executeUpdate(SQLCreateAliasTable);
+			s.executeUpdate(SQLCreateIPTable.replace("%table%", iptable));
+			s.executeUpdate(SQLCreateAliasTable.replace("%table%", aliastable));
 			s.close();
 		} catch (SQLException e) {
 			e.printStackTrace();

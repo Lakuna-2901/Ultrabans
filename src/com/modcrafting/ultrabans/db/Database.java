@@ -154,6 +154,7 @@ public abstract class Database {
 							+ bantable
 							+ " (uuid,alias,reason,admin,time,temptime,type) VALUES(?,?,?,?,?,?,?)");
 			ps.setString(1, uuid);
+			ps.setString(2, alias);
 			ps.setString(3, reason);
 			ps.setString(4, admin);
 			ps.setLong(5, System.currentTimeMillis() / 1000);
@@ -164,6 +165,40 @@ public abstract class Database {
 		} catch (SQLException ex) {
 			Error.execute(plugin, ex);
 		}
+	}
+
+	/** Compatibility wrapper used by commands/API (pre-UUID-rewrite name). */
+	public void addPlayer(String uuid, String reason, String admin,
+			long tempTime, int type) {
+		addUUID(uuid, "", reason, admin, tempTime, type);
+	}
+
+	/** First recorded IP for a UUID, or null. */
+	public String getAddress(String uuid) {
+		try {
+			List<InetAddress> list = getIPAddress(uuid);
+			if (list != null && !list.isEmpty())
+				return list.get(0).getHostAddress();
+		} catch (SQLException ex) {
+			Error.execute(plugin, ex);
+		}
+		return null;
+	}
+
+	public void setAddress(String uuid, String ip) {
+		try {
+			putAddress(uuid, ip);
+		} catch (SQLException ex) {
+			Error.execute(plugin, ex);
+		}
+	}
+
+	/** First UUID recorded for an IP, or null. */
+	public String getName(String ip) {
+		List<String> list = listPlayers(ip);
+		if (list != null && !list.isEmpty())
+			return list.get(0);
+		return null;
 	}
 
 	public void importPlayer(String uuid, String reason, String admin,

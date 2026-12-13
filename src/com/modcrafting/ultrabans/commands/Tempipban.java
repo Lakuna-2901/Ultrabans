@@ -68,7 +68,7 @@ public class Tempipban  extends CommandHandler {
 		OfflinePlayer victim = plugin.getServer().getOfflinePlayer(name);
 		if(victim != null){
 			if(victim.isOnline()){
-				if(victim.getPlayer().hasPermission("ultraban.override.tempban") &&
+				if(victim.getPlayer().hasPermission("ultrabans.override.tempban") &&
 						!admin.equalsIgnoreCase(Ultrabans.ADMIN))
 					return lang.getString("Tempban.Denied");
 				String msgvic = lang.getString("TempIpBan.MsgToVictim");

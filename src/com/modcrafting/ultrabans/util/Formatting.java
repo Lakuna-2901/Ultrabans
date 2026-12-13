@@ -35,6 +35,8 @@ public class Formatting {
 		HashSet<String> set = new HashSet<String>();
 		for (int n = 0; n < Bukkit.getOfflinePlayers().length; n++) {
 			String name = Bukkit.getOfflinePlayers()[n].getName();
+			if (name == null)
+				continue;
 			if (name.equalsIgnoreCase(p))
 				return name;
 			if (containsIgnoreCase(name, p)) {
@@ -74,6 +76,10 @@ public class Formatting {
 	 * @return
 	 */
 	@Deprecated
+	public static boolean validIP(String ip) {
+		return validateIP(ip);
+	}
+
 	public static boolean validateIP(String ip) {
 		if (ip == null || ip.isEmpty())
 			return false;
@@ -131,14 +137,17 @@ public class Formatting {
 	}
 	
 	
-	public static void deletePlyrdat(String name) {
+	public static boolean deletePlyrdat(String name) {
 		@SuppressWarnings("deprecation")
 		OfflinePlayer player = Bukkit.getServer().getOfflinePlayer(name);
+		boolean deleted = false;
 		if (player != null && !player.isOnline()) {
 			for(World world : Bukkit.getServer().getWorlds()){
-				new File(world.getName() + "/playerdata/", player.getUniqueId().toString() + ".dat").delete();
+				if (new File(world.getName() + "/playerdata/", player.getUniqueId().toString() + ".dat").delete())
+					deleted = true;
 			}
 		}
+		return deleted;
 	}
 	
 	public static void deletePlayerdat(UUID uuid) {

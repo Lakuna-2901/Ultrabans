@@ -18,6 +18,8 @@ package com.modcrafting.ultrabans.commands;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.bukkit.BanList;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
@@ -25,7 +27,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import com.modcrafting.ultrabans.Ultrabans;
-import com.modcrafting.ultrabans.util.BanInfo;
+import com.modcrafting.ultrabans.util.InfoBan;
 import com.modcrafting.ultrabans.util.BanType;
 import com.modcrafting.ultrabans.util.Formatting;
 
@@ -57,13 +59,17 @@ public class Unban extends CommandHandler {
 			}
 		}
 		OfflinePlayer of = plugin.getServer().getOfflinePlayer(name);
+		String uuid = of.getUniqueId().toString();
 		if(of!=null){
-			if(of.isBanned()) 
-				of.setBanned(false);
+			if(of.isBanned()) {
+				@SuppressWarnings("deprecation")
+				BanList banList = Bukkit.getBanList(BanList.Type.NAME);
+				banList.pardon(of.getName());
+			}
 			name = of.getName();
 		}
 		int count = 0;
-		String ip = plugin.getUBDatabase().getAddress(name);
+		String ip = plugin.getUBDatabase().getAddress(uuid);
 		if(ip != null && plugin.cacheIP.containsKey(ip)){
 			count++;
 			plugin.cacheIP.remove(ip);
@@ -73,7 +79,7 @@ public class Unban extends CommandHandler {
 		
 		if(Formatting.validIP(name)){
 			if(plugin.cacheIP.containsKey(name)){
-				for(BanInfo info : plugin.cacheIP.get(name)){
+				for(InfoBan info : plugin.cacheIP.get(name)){
 					name = info.getName();
 					reason = info.getReason();
 					admin = info.getAdmin();
@@ -93,9 +99,9 @@ public class Unban extends CommandHandler {
 			}
 		}
 
-		List<BanInfo> list = new ArrayList<BanInfo>();
-		if(plugin.cache.containsKey(name.toLowerCase())){
-			for(BanInfo info : plugin.cache.get(name.toLowerCase())){
+		List<InfoBan> list = new ArrayList<InfoBan>();
+		if(plugin.cache.containsKey(uuid)){
+			for(InfoBan info : plugin.cache.get(uuid)){
 				switch(BanType.fromID(info.getType())){
 					case BAN:
 					case IPBAN:
@@ -125,20 +131,20 @@ public class Unban extends CommandHandler {
 			}
 		}
 		if(count!=0){
-			List<BanInfo> lt = plugin.cache.get(name.toLowerCase());
-			for(BanInfo info: list){
+			List<InfoBan> lt = plugin.cache.get(uuid);
+			for(InfoBan info: list){
 				if(config.getBoolean("UnbansLog.Enable", true)){
 					reason = info.getReason();
 					if(config.getBoolean("UnbansLog.LogReason",true) && reason != null){
-						plugin.getUBDatabase().addPlayer(name, "Unbanned: "+reason, admin, 0, 5);
+						plugin.getUBDatabase().addPlayer(uuid, "Unbanned: "+reason, admin, 0, 5);
 					}else{
-						plugin.getUBDatabase().addPlayer(name, "Unbanned", admin, 0, 5);
+						plugin.getUBDatabase().addPlayer(uuid, "Unbanned", admin, 0, 5);
 					}
 				}
 				lt.remove(info);
 			}
-			plugin.getUBDatabase().removeFromBanlist(name);
-			plugin.cache.put(name.toLowerCase(), lt);
+			plugin.getUBDatabase().removeFromBanlist(uuid);
+			plugin.cache.put(uuid, lt);
 			String bcmsg = ChatColor.translateAlternateColorCodes('&', lang.getString("Unban.MsgToBroadcast"));
 			if(bcmsg.contains(Ultrabans.ADMIN)) 
 				bcmsg = bcmsg.replace(Ultrabans.ADMIN, admin);

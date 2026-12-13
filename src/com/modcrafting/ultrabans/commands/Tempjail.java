@@ -82,7 +82,7 @@ public class Tempjail extends CommandHandler {
 		OfflinePlayer victim = plugin.getServer().getOfflinePlayer(name);
 		if(victim != null){
 			if(victim.isOnline()){
-				if(victim.getPlayer().hasPermission("ultraban.override.tempjail") &&
+				if(victim.getPlayer().hasPermission("ultrabans.override.tempjail") &&
 						!admin.equalsIgnoreCase(Ultrabans.ADMIN))
 					return lang.getString("Tempjail.Denied");
 				String vicmsg = lang.getString("Tempjail.MsgToVictim");

@@ -60,15 +60,14 @@ public class UltraBanPlayerListener implements Listener {
 
 		plugin.getUBDatabase().setAddress(player.getUniqueId().toString(), ip);
 		if (plugin.cacheIP.containsKey(ip)) {
-			for (InfoBan info : plugin.cacheIP.get(player.getUniqueId()
-					.toString())) {
+			for (InfoBan info : plugin.cacheIP.get(ip)) {
 				if (info.getType() == BanType.IPBAN.getId()
 						|| info.getType() == BanType.TEMPIPBAN.getId()) {
 					// TODO:TempCheck via Type
 
-					if (admin == info.getAdmin())
+					if (info.getAdmin() != null)
 						admin = info.getAdmin();
-					if (reason == info.getReason())
+					if (info.getReason() != null)
 						reason = info.getReason();
 					String bcmsg = lang.getString("IPBan.Login");
 					if (bcmsg.contains(Ultrabans.ADMIN))
@@ -89,9 +88,9 @@ public class UltraBanPlayerListener implements Listener {
 
 					// TODO:TempCheck via Type
 
-					if (admin == info.getAdmin())
+					if (info.getAdmin() != null)
 						admin = info.getAdmin();
-					if (reason == info.getReason())
+					if (info.getReason() != null)
 						reason = info.getReason();
 					String bcmsg = lang.getString("Ban.Login");
 					if (bcmsg.contains(Ultrabans.ADMIN))
@@ -105,7 +104,7 @@ public class UltraBanPlayerListener implements Listener {
 			}
 		}
 		if (config.getBoolean("Lockdown", false)
-				&& !player.hasPermission("ultraban.override.lockdown")) {
+				&& !player.hasPermission("ultrabans.override.lockdown")) {
 			String lockMsgLogin = lang.getString("Lockdown.LoginMsg",
 					"Server is under a lockdown, Try again later!");
 			event.disallow(PlayerLoginEvent.Result.KICK_OTHER,
@@ -114,7 +113,7 @@ public class UltraBanPlayerListener implements Listener {
 					player.getName() + " attempted to join during lockdown.");
 		}
 
-		if (!player.hasPermission("ultraban.override.dupeip")
+		if (!player.hasPermission("ultrabans.override.dupeip")
 				&& config.getBoolean("Login.DupeCheck.Enable", true)) {
 			plugin.getServer().getScheduler()
 					.scheduleSyncDelayedTask(plugin, new Runnable() {
@@ -127,7 +126,7 @@ public class UltraBanPlayerListener implements Listener {
 										.listPlayers(ip);
 								for (Player admin : plugin.getServer()
 										.getOnlinePlayers()) {
-									if (admin.hasPermission("ultraban.dupeip")) {
+									if (admin.hasPermission("ultrabans.dupeip")) {
 										for (String name : list) {
 											if (!name.equalsIgnoreCase(player
 													.getName()))
@@ -157,9 +156,9 @@ public class UltraBanPlayerListener implements Listener {
 						|| info.getType() == BanType.TEMPIPBAN.getId()) {
 					// TODO:TempCheck via Type
 
-					if (admin == info.getAdmin())
+					if (info.getAdmin() != null)
 						admin = info.getAdmin();
-					if (reason == info.getReason())
+					if (info.getReason() != null)
 						reason = info.getReason();
 					String bcmsg = lang.getString("IPBan.Login");
 					if (bcmsg.contains(Ultrabans.ADMIN))

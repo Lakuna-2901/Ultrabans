@@ -68,7 +68,7 @@ public class Perma extends CommandHandler {
 		OfflinePlayer victim = plugin.getServer().getOfflinePlayer(name);
 		if(victim != null){
 			if(victim.isOnline()){
-				if(victim.getPlayer().hasPermission("ultraban.override.permaban") &&
+				if(victim.getPlayer().hasPermission("ultrabans.override.permaban") &&
 						!admin.equalsIgnoreCase(Ultrabans.ADMIN))
 					return lang.getString("PermaBan.Denied");
 				String vicmsg = lang.getString("PermaBan.MsgToVictim");

@@ -13,13 +13,8 @@ MySQL:
 #SQLite Information#
 SQLite:
   Filename: 'banlist'
-<<<<<<< HEAD
-  
-#delete dat on ban#
-=======
 #delete data on ban#
 #Player file will be deleted from world folder
->>>>>>> refs/remotes/origin/master
 CleanOnBan: true
 
 #clear warnings on ban#

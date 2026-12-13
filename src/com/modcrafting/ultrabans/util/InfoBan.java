@@ -32,6 +32,18 @@ public class InfoBan {
 		this.setType(type);
 	}
 
+	public InfoBan(String uuid, String reason, String admin, long endTime, int type) {
+		this(uuid, new String[0], reason, admin, endTime, type);
+	}
+
+	/** Display name: first recorded alias if present, otherwise the UUID. */
+	public String getName() {
+		if (aliases != null && aliases.length > 0 && aliases[0] != null
+				&& !aliases[0].isEmpty())
+			return aliases[0];
+		return uuid;
+	}
+
 	public String getUuid() {
 		return uuid;
 	}

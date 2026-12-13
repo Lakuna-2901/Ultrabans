@@ -65,6 +65,7 @@ public class SQL extends Database {
 
 	public String SQLCreateBansTable = "CREATE TABLE IF NOT EXISTS %table% ("
 			+ "`uuid` varchar(36) NOT NULL,"
+			+ "`alias` text,"
 			+ "`reason` text NOT NULL,"
 			+ "`admin` varchar(32) NOT NULL,"
 			+ "`time` bigint(20) NOT NULL,"

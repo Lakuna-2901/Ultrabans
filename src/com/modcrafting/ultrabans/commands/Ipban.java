@@ -74,7 +74,7 @@ public class Ipban extends CommandHandler{
 		OfflinePlayer victim = plugin.getServer().getOfflinePlayer(name);
 		if(victim != null){
 			if(victim.isOnline()){
-				if(victim.getPlayer().hasPermission("ultraban.override.ipban")
+				if(victim.getPlayer().hasPermission("ultrabans.override.ipban")
 						&& !admin.equalsIgnoreCase(Ultrabans.DEFAULT_ADMIN))
 					return lang.getString("IPBan.Denied");
 				victimip = victim.getPlayer().getAddress().getAddress().getHostAddress();

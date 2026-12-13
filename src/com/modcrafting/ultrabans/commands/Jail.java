@@ -80,7 +80,7 @@ public class Jail extends CommandHandler{
 		if(victim !=null){
 			name = victim.getName();
 			if(victim.isOnline()){
-				if(victim.getPlayer().hasPermission("ultraban.override.jail"))
+				if(victim.getPlayer().hasPermission("ultrabans.override.jail"))
 					return lang.getString("Jail.Denied");
 				String msgvic = lang.getString("Jail.MsgToVictim");
 				if(msgvic.contains(Ultrabans.ADMIN)) 

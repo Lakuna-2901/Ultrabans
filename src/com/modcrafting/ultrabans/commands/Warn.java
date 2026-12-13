@@ -55,7 +55,7 @@ public class Warn extends CommandHandler {
 		OfflinePlayer victim = plugin.getServer().getOfflinePlayer(name);
 		if(victim != null){
 			if(victim.isOnline()){
-				if(victim.getPlayer().hasPermission("ultraban.override.warn") &&
+				if(victim.getPlayer().hasPermission("ultrabans.override.warn") &&
 						!admin.equalsIgnoreCase(Ultrabans.ADMIN))
 					return lang.getString("Warn.Denied");
 				String vicmsg = lang.getString("Warn.MsgToVictim");

@@ -44,7 +44,7 @@ public class Kick extends CommandHandler{
 			if(adminMsg.contains(Ultrabans.REASON)) 
 				adminMsg = adminMsg.replace(Ultrabans.REASON, reason);
 			for (Player players:plugin.getServer().getOnlinePlayers()){
-				if (!players.hasPermission("ultraban.override.kick.all")){
+				if (!players.hasPermission("ultrabans.override.kick.all")){
 					players.kickPlayer(adminMsg);
 				}
 			}
@@ -71,7 +71,7 @@ public class Kick extends CommandHandler{
 			return lang.getString("Kick.Online");
 		if(victim.getName().equalsIgnoreCase(admin))
 			return lang.getString("Kick.Emo");
-		if(victim.hasPermission("ultraban.override.kick"))
+		if(victim.hasPermission("ultrabans.override.kick"))
 			return lang.getString("Kick.Denied");
 		plugin.getAPI().kickPlayer(name, reason, admin);
 		String msgvic = ChatColor.translateAlternateColorCodes('&', lang.getString("Kick.MsgToVictim"));

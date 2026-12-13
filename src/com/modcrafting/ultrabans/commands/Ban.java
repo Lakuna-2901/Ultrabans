@@ -20,6 +20,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
+import org.bukkit.command.RemoteConsoleCommandSender;
 import org.bukkit.entity.Player;
 import com.modcrafting.ultrabans.Ultrabans;
 import com.modcrafting.ultrabans.util.InfoBan;
@@ -71,8 +72,9 @@ public class Ban extends CommandHandler {
 
 		if (victim != null) {
 			if (victim.isOnline()) {
-				if (victim.getPlayer().hasPermission("ultraban.override.ban")
-						&& !(sender instanceof ConsoleCommandSender))
+				if (victim.getPlayer().hasPermission("ultrabans.override.ban")
+						&& !(sender instanceof ConsoleCommandSender)
+						&& !(sender instanceof RemoteConsoleCommandSender))
 					return lang.getString("Ban.Denied");
 				String vicmsg = lang.getString("Ban.MsgToVictim");
 				if (vicmsg.contains(Ultrabans.ADMIN))
